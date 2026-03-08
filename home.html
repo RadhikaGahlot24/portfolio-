@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radhika Gahlot | Frontend Developer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ===== DARK THEME (DEFAULT) ===== */
+    :root {
+      --bg: #0a0b0f;
+      --card: #12141a;
+      --primary: #e9a23b;
+      --text: #f5f4f2;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+   
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary), #d4842a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    /* ─── LOADING SCREEN ─── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #0a0a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s cubic-bezier(.4,0,.2,1), visibility 0.6s;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Animated background grid */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(233,162,59,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233,162,59,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 4s linear infinite;
+    }
+    @keyframes gridMove {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+
+    /* Glow orb */
+    .orb {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,162,59,0.15) 0%, transparent 70%);
+      filter: blur(40px);
+      animation: orbPulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes orbPulse {
+      0%   { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Center content */
+    .loader-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* Spinner ring */
+    .spinner-wrap {
+      width: 100px;
+      height: 100px;
+      position: relative;
+    }
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+    }
+    .ring-1 {
+      border-top-color: #e9a23b;
+      animation: spin 1s linear infinite;
+    }
+    .ring-2 {
+      width: 70px; height: 70px;
+      top: 15px; left: 15px;
+      border-top-color: #d4842a;
+      animation: spin 0.7s linear infinite reverse;
+    }
+    .ring-3 {
+      width: 40px; height: 40px;
+      top: 30px; left: 30px;
+      border-top-color: #fff;
+      animation: spin 0.45s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Title */
+    .loader-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 2.4rem;
+      color: #fff;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.3s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 240px;
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e9a23b, #d4842a, #fff);
+      border-radius: 2px;
+      transition: width 0.08s linear;
+    }
+
+    /* Percentage text */
+    .loader-pct {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.3em;
+      margin-top: -24px;
+    }
+
+    /* Main content - hidden initially */
+    #mainContent {
+      opacity: 0;
+      transition: opacity 0.8s 0.2s cubic-bezier(.4,0,.2,1);
+    }
+    #mainContent.visible {
+      opacity: 1;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+      padding: 8px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* .theme-toggle {
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text);
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+    } */
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 90px);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--bg);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--muted);
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="grid-bg"></div>
+    <div class="orb"></div>
+    <div class="loader-content">
+      <div class="spinner-wrap">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+      <div class="loader-title">RG</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="loader-pct" id="pctText">0%</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent">
+    <!-- NAVBAR -->
+    <nav>
+      <div class="container nav-content">
+        <a href="#" class="logo text-gradient">RG</a>
+
+        <div class="nav-links">
+          <a href="home.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html">Contact</a>
+          <a href="#" class="btn-primary">Hire Me</a>
+          <!-- <button id="themeToggle" class="theme-toggle">🌙</button> -->
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1>I'm <span class="text-gradient">Radhika</span><br />Gahlot</h1>
+        <p>
+          Frontend Developer focused on clean UI, smooth animations and
+          user-friendly experiences.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary">View Work</a>
+          <a href="#" id="downloadCV" class="btn-outline">Show CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-content">
+        <div>
+          <strong class="text-gradient">RG</strong>
+          <p style="font-size:14px;color:var(--muted);margin-top:6px;">
+            © 2024 All rights reserved
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link">GH</a>
+          <a href="#" class="social-link">LI</a>
+          <a href="#" class="social-link">TW</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ─── LOADER SCRIPT ───
+    const DURATION = 2000; // 2 seconds
+    const startTime = performance.now();
+    const fill = document.getElementById('progressFill');
+    const pct = document.getElementById('pctText');
+    const loader = document.getElementById('loader');
+    const mainContent = document.getElementById('mainContent');
+
+    function updateLoader(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / DURATION, 1);
+      const pctVal = Math.round(progress * 100);
+
+      fill.style.width = pctVal + '%';
+      pct.textContent = pctVal + '%';
+
+      if (progress < 1) {
+        requestAnimationFrame(updateLoader);
+      } else {
+        // Hide loader, show main content
+        loader.classList.add('hidden');
+        mainContent.classList.add('visible');
+      }
+    }
+
+    requestAnimationFrame(updateLoader);
+
+    // ─── THEME TOGGLE SCRIPT ───
+    // <button id="themeToggle" class="theme-toggle">🌙</button>
+
+    // ─── DOWNLOAD CV SCRIPT ───
+    const downloadBtn = document.getElementById('downloadCV');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Create temporary link for download
+        const link = document.createElement('a');
+        link.href = 'Radhika_Gahlot_CV.pdf'; // Your CV file name (same folder mein rakho)
+        link.download = 'Radhika_Gahlot_CV.pdf'; // Downloaded file ka naam
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Optional: Console message
+        console.log('CV download started!');
+      });
+    }
+  </script>
+
+</body>
+</html>

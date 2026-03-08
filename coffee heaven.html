@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Coffee Haven - Your Favorite Coffee Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #6f4f37;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        nav {
+            background-color: #3e2723;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px;
+        }
+
+        h2 {
+            color: #6f4f37;
+        }
+
+        .coffee-types, .recipes {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .coffee-item, .recipe-item {
+            background-color: white;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 30%;
+            text-align: center;
+        }
+
+        .coffee-item img, .recipe-item img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #3e2723;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        .about {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Coffee Haven</h1>
+        <p>Your Favorite Coffee Shop</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#coffee-types">Coffee Types</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Welcome to Coffee Haven! We serve a wide variety of high-quality coffees, from espresso to cold brews. Our mission is to provide a relaxing atmosphere with the finest coffee beans sourced from around the world. We believe in bringing the joy of coffee to every sip!</p>
+    </section>
+
+    <section id="coffee-types">
+        <h2>Our Coffee Types</h2>
+        <div class="coffee-types">
+            <div class="coffee-item">
+                <img src="https://via.placeholder.com/200x150.png?text=Espresso" alt="Espresso">
+                <h3>Espresso</h3>
+                <p>A strong, concentrated coffee brewed by forcing hot water through finely-ground coffee beans.</p>
+            </div>
+            <div class="coffee-item">
+                <img src="https://via.placeholder.com/200x150.png?text=Latte" alt="Latte">
+                <h3>Latte</h3>
+                <p>A creamy coffee drink made with espresso and steamed milk, topped with a light layer of foam.</p>
+            </div>
+            <div class="coffee-item">
+                <img src="https://via.placeholder.com/200x150.png?text=Cappuccino" alt="Cappuccino">
+                <h3>Cappuccino</h3>
+                <p>A popular Italian coffee made with espresso, steamed milk, and a thick layer of milk foam.</p>
+            </div>
+            <div class="coffee-item">
+                <img src="https://via.placeholder.com/200x150.png?text=Americano" alt="Americano">
+                <h3>Americano</h3>
+                <p>An espresso-based drink with hot water added to create a lighter, more diluted taste.</p>
+            </div>
+            <div class="coffee-item">
+                <img src="https://via.placeholder.com/200x150.png?text=Mocha" alt="Mocha">
+                <h3>Mocha</h3>
+                <p>A chocolate-flavored variant of a latte, combining espresso, steamed milk, and chocolate syrup.</p>
+            </div>
+            <div class="coffee-item">
+                <img src="https://via.placeholder.com/200x150.png?text=Cold+Brew" alt="Cold Brew">
+                <h3>Cold Brew</h3>
+                <p>Made by steeping coarsely ground beans in cold water for an extended period of time (12-24 hours).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="recipes">
+        <h2>Coffee Recipes</h2>
+        <div class="recipes">
+            <div class="recipe-item">
+                <h3>Espresso Martini</h3>
+                <p>A classic cocktail combining vodka, coffee liqueur, and espresso. Perfect for evening relaxation!</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 shot of espresso</li>
+                    <li>1 shot vodka</li>
+                    <li>1 shot coffee liqueur</li>
+                    <li>Ice</li>
+                    <li>Garnish: Coffee beans</li>
+                </ul>
+                <h4>Instructions:</h4>
+                <p>Shake all ingredients with ice, strain into a chilled martini glass, and garnish with coffee beans.</p>
+            </div>
+            <div class="recipe-item">
+                <h3>Iced Latte</h3>
+                <p>A refreshing iced drink made with espresso and milk. Perfect for a warm day!</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 shot espresso</li>
+                    <li>1 cup cold milk</li>
+                    <li>Ice</li>
+                </ul>
+                <h4>Instructions:</h4>
+                <p>Pour the espresso over ice, add milk, and stir to combine. Serve chilled.</p>
+            </div>
+            <div class="recipe-item">
+                <h3>Caramel Macchiato</h3>
+                <p>A sweet coffee drink made with espresso, steamed milk, and caramel syrup.</p>
+                <h4>Ingredients:</h4>
+                <ul>
+                    <li>1 shot espresso</li>
+                    <li>1 cup steamed milk</li>
+                    <li>Caramel syrup</li>
+                    <li>Ice (for iced version)</li>
+                </ul>
+                <h4>Instructions:</h4>
+                <p>Pour the steamed milk into a cup, then add the espresso. Drizzle with caramel syrup.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>If you have any questions or want to know more about our coffee, feel free to reach out!</p>
+        <p>Email: <a href="mailto:contact@coffeehaven.com">contact@coffeehaven.com</a></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Coffee Haven | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

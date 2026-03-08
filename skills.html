@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Skills & Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        /* nav */
+         nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+      padding: 8px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text);
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 90px);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+    }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #c47a18;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            font-size: 28px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #c47a18;
+            box-shadow: 0 10px 30px rgba(196, 122, 24, 0.2);
+        }
+
+        .skill-card.featured {
+            background: linear-gradient(145deg, #c47a18, #9d6114);
+            border-color: #c47a18;
+        }
+
+        .skill-card.featured:hover {
+            background: linear-gradient(145deg, #d68a20, #c47a18);
+        }
+
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #c47a18;
+        }
+
+        .skill-card.featured .skill-icon {
+            color: #ffffff;
+        }
+
+        .skill-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .skill-card.featured .skill-name {
+            color: #ffffff;
+        }
+
+        /* Education Section */
+        .education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .education-card {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover {
+            border-color: #c47a18;
+            transform: translateX(5px);
+        }
+
+        .education-header {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .education-institution {
+            color: #888888;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .education-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background-color: #c47a18;
+            color: #000000;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.secondary {
+            background-color: transparent;
+            border: 2px solid #c47a18;
+            color: #c47a18;
+        }
+         /* Footer */
+    footer { padding: 48px 0; border-top: 1px solid var(--border); }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .social-links { display: flex; gap: 16px; }
+    .social-link { width: 40px; height: 40px; background: var(--card); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: all 0.3s; }
+    .social-link:hover { background: rgba(233,162,59,0.1); color: var(--primary); }
+    
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .skill-card {
+                padding: 20px 15px;
+            }
+
+            .skill-icon {
+                font-size: 36px;
+            }
+
+            .skill-name {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+  <!-- nav -->
+   <nav id="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo text-gradient">RG</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a href="skills.html">Skills</a>
+        <a href="contact.html">Contact</a>
+        <a href="#contact" class="btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </nav>
+    <div class="container">
+        <!-- Skills Section -->
+        <div class="skills-section">
+            <h2 class="section-title">
+                <i class="fas fa-laptop-code"></i>
+                Skills & Expertise
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <div class="skill-name">HTML5</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <div class="skill-name">CSS3</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-bootstrap"></i>
+                    </div>
+                    <div class="skill-name">Bootstrap</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <div class="skill-name">JavaScript</div>
+                </div>
+
+                <div class="skill-card featured">
+                    <div class="skill-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="skill-name">Java</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-copyright"></i>
+                    </div>
+                    <div class="skill-name">C</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="skill-name">C++</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="skill-name">SQL</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="skill-name">Tally</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="education-section">
+            <h2 class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                Education & Achievements
+            </h2>
+            <div class="education-list">
+                <div class="education-card">
+                    <h3 class="education-header">Bachelor of Computer Applications (BCA)</h3>
+                    <p class="education-institution">Dezyne E'cole College, Ajmer</p>
+                    <div class="education-badges">
+                        <span class="badge">Currently Pursuing</span>
+                        <span class="badge secondary"> participate in Identity Exhibition organised by get sentry</span>
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3 class="education-header">Maharshi Dayanand Saraswati University (MDSU)</h3>
+                    <p class="education-institution">Affiliating University, Ajmer</p>
+                    <div class="education-badges">
+                        <span class="badge">Current SGPA: 7.70</span>
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3 class="education-header">Senior Secondary Education</h3>
+                    <p class="education-institution">Bhanwar Lal Ghoti Public School , Beawar</p>
+                    <div class="education-badges">
+                        <span class="badge">Percentage: 75%</span>
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3 class="education-header">Secondary Education</h3>
+                    <p class="education-institution">Bhanwar Lal Ghoti Public School , Beawar</p>
+                    <div class="education-badges">
+                        <span class="badge">Percentage: 60%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <strong class="text-gradient">RG</strong>
+        <p style="font-size:14px;color:var(--muted);margin-top:6px;">
+          © 2026 RG
+        </p>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link">GH</a>
+        <a href="#" class="social-link">LI</a>
+        <a href="#" class="social-link">TW</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

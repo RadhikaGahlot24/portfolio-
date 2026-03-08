@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Doe - Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * 
+    { margin: 0; 
+      padding: 0;
+      box-sizing: border-box; }
+    :root {
+      --bg: #0a0b0f;
+      --card: #12141a;
+      --primary: #e9a23b;
+      --text: #f5f4f2;
+      --muted: #6b7280;
+      --border: #1f2937;
+    }
+    html{ 
+      scroll-behavior: smooth; 
+    }
+    body {
+       font-family: 'Inter', sans-serif;
+        background: var(--bg); color: var(--text);
+       }
+    h1,h2,h3 { 
+      font-family: 'Space Grotesk', sans-serif;
+     }
+    .container { 
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+     }
+    .text-gradient {
+       background: linear-gradient(135deg, #e9a23b, #d4842a); 
+      -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+       }
+    .glass-card {
+       background: rgba(18,20,26,0.6);
+        backdrop-filter: blur(20px); 
+        border: 1px solid rgba(255,255,255,0.1);
+         border-radius: 24px; }
+    
+    /* Navbar */
+    nav {
+       position: fixed; 
+       top: 0;
+       left: 0;
+       right: 0;
+       z-index: 50; 
+       padding: 24px 0;
+       transition: all 0.3s; }
+    nav.scrolled {
+       background: rgba(18,20,26,0.8); 
+       backdrop-filter: blur(20px); 
+       padding: 16px 0; }
+    nav .nav-content {
+       display: flex;
+        align-items: center; 
+        justify-content: space-between;
+       }
+    .logo {
+       font-size: 28px;
+       font-weight: 700;
+       }
+    .nav-links { 
+      display: flex;
+       gap: 32px;
+        align-items: center;
+       }
+    .nav-links a {
+       color: var(--muted); 
+       text-decoration: none; 
+       font-size: 14px;
+        transition: color 0.3s; }
+    .nav-links a:hover {
+       color: var(--text); 
+      }
+    .btn-primary {
+       background: var(--primary);
+        color: var(--bg); 
+        padding: 10px 20px;
+         border-radius: 50px; 
+         font-weight: 500;
+          text-decoration: none; }
+    
+    /* Hero */
+    .hero {
+       min-height: 100vh;
+        display: flex;
+         align-items: center; 
+         justify-content: center; 
+         text-align: center;
+          position: relative; 
+          overflow: hidden; }
+    .hero-glow { position: absolute; top: 25%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: rgba(233,162,59,0.1); border-radius: 50%; filter: blur(120px); }
+    .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1.1; margin-bottom: 24px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 40px; }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 16px 32px; border-radius: 50px; text-decoration: none; transition: all 0.3s; }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-primary.large { padding: 16px 32px; }
+    
+   
+    
+    
+    /* Footer */
+    footer { padding: 48px 0; border-top: 1px solid var(--border); }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .social-links { display: flex; gap: 16px; }
+    .social-link { width: 40px; height: 40px; background: var(--card); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: all 0.3s; }
+    .social-link:hover { background: rgba(233,162,59,0.1); color: var(--primary); }
+    
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo text-gradient">RG</a>
+      <div class="nav-links">
+        <a href=""></a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a href="skills.html">Skills</a>
+        <a href="contact.html">Contact</a>
+        <a href="#contact" class="btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <h1>I`m <span class="text-gradient">RADHIKA</span><br>GEHLOT</h1>
+      <p>Frontend Developer specializing in building exceptional websites and web applications that combine beautiful design with flawless functionality.</p>
+      <div class="hero-buttons">
+        <a href="#work" class="btn-primary large">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+ 
+  
+
+  
+
+  
+  <footer>
+    <div class="container footer-content">
+      <div><a href="#" class="logo text-gradient">JD</a><p style="color:var(--muted);font-size:14px;margin-top:8px;">Made with ❤️ © 2024</p></div>
+      <div class="social-links">
+        <a href="#" class="social-link">GH</a>
+        <a href="#" class="social-link">LI</a>
+        <a href="#" class="social-link">TW</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

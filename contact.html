@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+     * 
+    { margin: 0; 
+      padding: 0;
+      box-sizing: border-box; }
+    :root {
+      --bg: #0a0b0f;
+      --card: #12141a;
+      --primary: #e9a23b;
+      --text: #f5f4f2;
+      --muted: #6b7280;
+      --border: #1f2937;
+    }
+    html{ 
+      scroll-behavior: smooth; 
+    }
+    body {
+       font-family: 'Inter', sans-serif;
+        background: var(--bg); color: var(--text);
+       }
+    h1,h2,h3 { 
+      font-family: 'Space Grotesk', sans-serif;
+     }
+    .container { 
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+     }
+    .text-gradient {
+       background: linear-gradient(135deg, #e9a23b, #d4842a); 
+      -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+       }
+    .glass-card {
+       background: rgba(18,20,26,0.6);
+        backdrop-filter: blur(20px); 
+        border: 1px solid rgba(255,255,255,0.1);
+         border-radius: 24px; }
+    
+    /* Navbar */
+    nav {
+       position: fixed; 
+       top: 0;
+       left: 0;
+       right: 0;
+       z-index: 50; 
+       padding: 24px 0;
+       transition: all 0.3s; }
+    nav.scrolled {
+       background: rgba(18,20,26,0.8); 
+       backdrop-filter: blur(20px); 
+       padding: 16px 0; }
+    nav .nav-content {
+       display: flex;
+        align-items: center; 
+        justify-content: space-between;
+       }
+    .logo {
+       font-size: 28px;
+       font-weight: 700;
+       }
+    .nav-links { 
+      display: flex;
+       gap: 32px;
+        align-items: center;
+       }
+    .nav-links a {
+       color: var(--muted); 
+       text-decoration: none; 
+       font-size: 14px;
+        transition: color 0.3s; }
+    .nav-links a:hover {
+       color: var(--text); 
+      }
+    .btn-primary {
+       background: var(--primary);
+        color: var(--bg); 
+        padding: 10px 20px;
+         border-radius: 50px; 
+         font-weight: 500;
+          text-decoration: none; }
+    
+    
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .contact-info h3 { font-size: 28px; margin-bottom: 16px; }
+    .contact-info > p { color: var(--muted); margin-bottom: 32px; }
+    .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .contact-icon { width: 48px; height: 48px; background: rgba(233,162,59,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+    .contact-form { padding: 32px; }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; margin-bottom: 8px; font-size: 14px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: inherit; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-group textarea { resize: none; min-height: 120px; }
+    .submit-btn { width: 100%; padding: 16px; background: var(--primary); color: var(--bg); border: none; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 16px; }
+     /* Hero */
+    .hero {
+       min-height: 100vh;
+        display: flex;
+         align-items: center; 
+         justify-content: center; 
+         text-align: center;
+          position: relative; 
+          overflow: hidden; }
+    .hero-glow { position: absolute; top: 25%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: rgba(233,162,59,0.1); border-radius: 50%; filter: blur(120px); }
+    .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1.1; margin-bottom: 24px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 40px; }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 16px 32px; border-radius: 50px; text-decoration: none; transition: all 0.3s; }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-primary.large { padding: 16px 32px; }
+    
+   
+    
+    
+    /* Footer */
+    footer { padding: 48px 0; border-top: 1px solid var(--border); }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .social-links { display: flex; gap: 16px; }
+    .social-link { width: 40px; height: 40px; background: var(--card); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: all 0.3s; }
+    .social-link:hover { background: rgba(233,162,59,0.1); color: var(--primary); }
+    
+  </style>
+</head>
+<body>
+   <nav id="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo text-gradient">RG</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a href="skills.html">Skills</a>
+        <a href="contact.html">Contact</a>
+        <a href="#contact" class="btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </nav>
+  <section id="contact">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <!-- <p class="section-label">Get in Touch</p> -->
+        <h2 class="section-title">Let's work <span class="text-gradient">together</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Fill out the form and I'll get back to you as soon as possible.</p>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><p style="color:var(--muted);font-size:14px;">Email</p><p>radhikagahlot25@gmail.com</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><p style="color:var(--muted);font-size:14px;">Location</p><p>Beawar,Rajisthan</p></div>
+          </div>
+        </div>
+        <form class="contact-form glass-card">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="name" required></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="write your email" required></div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project..." required></textarea></div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

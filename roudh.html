@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Propose Day</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#333;
+}
+
+.container{
+  width:90%;
+  max-width:420px;
+  background:#fff;
+  border-radius:18px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+section{
+  display:none;
+}
+
+section.active{
+  display:block;
+}
+
+h1{
+  font-size:26px;
+  margin-bottom:12px;
+  color:#c44569;
+}
+
+p{
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  background:#c44569;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  margin:8px;
+}
+
+button:hover{
+  background:#a73755;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.card{
+  background:#f7d9e3;
+  padding:20px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.card:hover{
+  background:#f3c6d6;
+}
+
+video{
+  width:100%;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.gallery div{
+  background:#f3c6d6;
+  height:100px;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- 1. PROPOSE PAGE -->
+<section id="propose" class="active">
+  <h1>Will you be mine? ❤️</h1>
+  <p>You make my world softer, brighter, and happier.</p>
+  <button onclick="go('menu')">YES</button>
+</section>
+
+<!-- 2. MENU PAGE -->
+<section id="menu">
+  <h1>Something for You 💝</h1>
+  <div class="grid">
+    <div class="card" onclick="go('proposeDay')">Happy Propose Day</div>
+    <div class="card" onclick="go('letter')">My Heart to Yours</div>
+    <div class="card" onclick="go('forever')">Forever to Go</div>
+    <div class="card" onclick="go('memories')">Memories</div>
+  </div>
+</section>
+
+<!-- 3. HAPPY PROPOSE DAY -->
+<section id="proposeDay">
+  <h1>Happy Propose Day 💍</h1>
+
+  <video controls>
+    <source src="v3.png" type="video/mp4">
+    Your browser does not support video.
+  </video>
+
+  <p>
+    Loving you is the easiest thing I have ever done.
+    Thank you for being my person.
+  </p>
+
+  <button onclick="go('menu')">Back</button>
+</section>
+
+<!-- 4. LETTER PAGE -->
+<section id="letter">
+  <h1>My Heart to Yours 💌</h1>
+
+  <video controls>
+    <source src="love.mp4" type="video/mp4">
+  </video>
+
+  <p>
+    From laughter to silence, from chaos to calm,
+    I want every version of life with you.
+    You are my today and my forever.
+  </p>
+
+  <button onclick="go('menu')">Back</button>
+</section>
+
+<!-- 5. FOREVER PAGE -->
+<section id="forever">
+  <h1>Forever to Go 🌹</h1>
+
+  <video controls>
+    <source src="love.mp4" type="video/mp4">
+  </video>
+
+  <p>
+    I promise loyalty, patience, and endless support.
+    No matter what life brings, I choose you.
+  </p>
+
+  <button onclick="go('menu')">Back</button>
+</section>
+
+<!-- 6. MEMORIES -->
+<section id="memories">
+  <h1>Memories 📸</h1>
+
+  <video controls>
+    <source src="love.mp4" type="video/mp4">
+  </video>
+
+  <div class="gallery">
+    <div>Memory 1</div>
+    <div>Memory 2</div>
+    <div>Memory 3</div>
+    <div>Memory 4</div>
+  </div>
+
+  <button onclick="go('menu')">Back</button>
+</section>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll("section").forEach(sec=>{
+    sec.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>

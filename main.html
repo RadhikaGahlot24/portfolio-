@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Doe - Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * 
+    { margin: 0; 
+      padding: 0;
+      box-sizing: border-box; }
+    :root {
+      --bg: #0a0b0f;
+      --card: #12141a;
+      --primary: #e9a23b;
+      --text: #f5f4f2;
+      --muted: #6b7280;
+      --border: #1f2937;
+    }
+    html{ 
+      scroll-behavior: smooth; 
+    }
+    body {
+       font-family: 'Inter', sans-serif;
+        background: var(--bg); color: var(--text);
+       }
+    h1,h2,h3 { 
+      font-family: 'Space Grotesk', sans-serif;
+     }
+    .container { 
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+     }
+    .text-gradient {
+       background: linear-gradient(135deg, #e9a23b, #d4842a); 
+      -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+       }
+    .glass-card {
+       background: rgba(18,20,26,0.6);
+        backdrop-filter: blur(20px); 
+        border: 1px solid rgba(255,255,255,0.1);
+         border-radius: 24px; }
+    
+    /* Navbar */
+    nav {
+       position: fixed; 
+       top: 0;
+       left: 0;
+       right: 0;
+       z-index: 50; 
+       padding: 24px 0;
+       transition: all 0.3s; }
+    nav.scrolled {
+       background: rgba(18,20,26,0.8); 
+       backdrop-filter: blur(20px); 
+       padding: 16px 0; }
+    nav .nav-content {
+       display: flex;
+        align-items: center; 
+        justify-content: space-between;
+       }
+    .logo {
+       font-size: 28px;
+       font-weight: 700;
+       }
+    .nav-links { 
+      display: flex;
+       gap: 32px;
+        align-items: center;
+       }
+    .nav-links a {
+       color: var(--muted); 
+       text-decoration: none; 
+       font-size: 14px;
+        transition: color 0.3s; }
+    .nav-links a:hover {
+       color: var(--text); 
+      }
+    .btn-primary {
+       background: var(--primary);
+        color: var(--bg); 
+        padding: 10px 20px;
+         border-radius: 50px; 
+         font-weight: 500;
+          text-decoration: none; }
+    
+    /* Hero */
+    .hero {
+       min-height: 100vh;
+        display: flex;
+         align-items: center; 
+         justify-content: center; 
+         text-align: center;
+          position: relative; 
+          overflow: hidden; }
+    .hero-glow { position: absolute; top: 25%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: rgba(233,162,59,0.1); border-radius: 50%; filter: blur(120px); }
+    .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; line-height: 1.1; margin-bottom: 24px; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 40px; }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 16px 32px; border-radius: 50px; text-decoration: none; transition: all 0.3s; }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-primary.large { padding: 16px 32px; }
+    
+    /* Sections */
+    section { padding: 120px 0; }
+    .section-label { color: var(--primary); font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .section-title { font-size: clamp(32px, 5vw, 48px); font-weight: 700; margin-bottom: 16px; }
+    
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-image { aspect-ratio: 1; border-radius: 24px; background: linear-gradient(135deg, rgba(233,162,59,0.2), rgba(233,162,59,0.05)); display: flex; align-items: center; justify-content: center; font-size: 120px; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+    .stats { display: grid; grid-template-cols: repeat(3, 1fr); gap: 24px; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .stat-number { font-size: 32px; font-weight: 700; }
+    .stat-label { font-size: 14px; color: var(--muted); }
+    
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; width: 100%; }
+    .project-card { border-radius: 24px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;  width: 100%;}
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .project-image { aspect-ratio: 16/9; background: linear-gradient(135deg, rgba(233,162,59,0.1), rgba(233,162,59,0.05)); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+    .project-info { padding: 32px; }
+    .project-info h3 { font-size: 24px; margin-bottom: 12px; }
+    .project-info p { color: var(--muted); margin-bottom: 24px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tag { background: var(--card); padding: 6px 12px; border-radius: 50px; font-size: 12px; }
+    .project-links a { color: var(--primary); text-decoration: none; margin-right: 16px; font-size: 14px; }
+    
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .skill-card { padding: 32px; }
+    .skill-card h3 { margin-bottom: 24px; }
+    .skill-item { margin-bottom: 20px; }
+    .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .skill-bar { height: 8px; background: var(--card); border-radius: 4px; overflow: hidden; }
+    .skill-progress { height: 100%; background: linear-gradient(90deg, var(--primary), #d4842a); border-radius: 4px; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 48px; }
+    .tech-tag { padding: 12px 20px; border-radius: 50px; font-size: 14px; }
+    
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .contact-info h3 { font-size: 28px; margin-bottom: 16px; }
+    .contact-info > p { color: var(--muted); margin-bottom: 32px; }
+    .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .contact-icon { width: 48px; height: 48px; background: rgba(233,162,59,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+    .contact-form { padding: 32px; }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; margin-bottom: 8px; font-size: 14px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: inherit; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-group textarea { resize: none; min-height: 120px; }
+    .submit-btn { width: 100%; padding: 16px; background: var(--primary); color: var(--bg); border: none; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 16px; }
+    
+    /* Footer */
+    footer { padding: 48px 0; border-top: 1px solid var(--border); }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .social-links { display: flex; gap: 16px; }
+    .social-link { width: 40px; height: 40px; background: var(--card); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: all 0.3s; }
+    .social-link:hover { background: rgba(233,162,59,0.1); color: var(--primary); }
+    
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo text-gradient">RG</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <h1>I`m <span class="text-gradient">RADHIKA</span><br>GEHLOT</h1>
+      <p>Frontend Developer specializing in building exceptional websites and web applications that combine beautiful design with flawless functionality.</p>
+      <div class="hero-buttons">
+        <a href="#work" class="btn-primary large">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image glass-card">👨‍💻</div>
+        <div class="about-text">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Turning ideas into <span class="text-gradient">real-world</span> products</h2>
+          <p>Hello! I'm Radhika Gahlot, a passionate frontend developer . I enjoy creating things that live on the internet.</p>
+          <p>My goal is to always build products that provide pixel-perfect, performant experiences.</p>
+          <div class="stats">
+            <!-- <div><div class="stat-number text-gradient">5+</div><div class="stat-label">Years Experience</div></div>
+            <div><div class="stat-number text-gradient">50+</div><div class="stat-label">Projects Completed</div></div>
+            <div><div class="stat-number text-gradient">30+</div><div class="stat-label">Happy Clients</div></div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+      </div>
+      <div class="projects-grid">
+  <!-- Project 1 -->
+  <div class="project-card glass-card">
+    <div class="project-image">🛍️</div>
+    <div class="project-info">
+      <h3>E-Commerce Platform</h3>
+      <p>A modern e-commerce solution with real-time inventory and seamless checkout.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="#">Live Demo</a>
+        <a href="#">Source</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card glass-card">
+    <div class="project-image">📊</div>
+    <div class="project-info">
+      <h3>Analytics Dashboard</h3>
+      <p>Interactive dashboard with charts, filters, and clean UI.</p>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Chart.js</span>
+        <span class="tag">CSS</span>
+      </div>
+      <div class="project-links">
+        <a href="#">Live Demo</a>
+        <a href="#">Source</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project-card glass-card">
+    <div class="project-image">🌐</div>
+    <div class="project-info">
+      <h3>Portfolio Website</h3>
+      <p>Personal portfolio with dark/light mode and smooth animations.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JS</span>
+      </div>
+      <div class="project-links">
+        <a href="#">Live Demo</a>
+        <a href="#">Source</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 4 -->
+  <div class="project-card glass-card">
+    <div class="project-image">📱</div>
+    <div class="project-info">
+      <h3>Responsive Landing Page</h3>
+      <p>Mobile-first landing page with smooth scroll and animations.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Flexbox</span>
+      </div>
+      <div class="project-links">
+        <a href="#">Live Demo</a>
+        <a href="#">Source</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 5 -->
+  <div class="project-card glass-card">
+    <div class="project-image">📝</div>
+    <div class="project-info">
+      <h3>Blog Website</h3>
+      <p>Clean blog layout with cards, tags, and modern typography.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS Grid</span>
+        <span class="tag">UI</span>
+      </div>
+      <div class="project-links">
+        <a href="#">Live Demo</a>
+        <a href="#">Source</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 6 -->
+  <div class="project-card glass-card">
+    <div class="project-image">⚙️</div>
+    <div class="project-info">
+      <h3>Form Validation App</h3>
+      <p>JavaScript form with real-time validation and UX focus.</p>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">DOM</span>
+        <span class="tag">CSS</span>
+      </div>
+      <div class="project-links">
+        <a href="#">Live Demo</a>
+        <a href="#">Source</a>
+      </div>
+    </div>
+  </div>
+</div>
+       
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label">Expertise</p>
+        <h2 class="section-title">Skills & <span class="text-gradient">Technologies</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card glass-card">
+          <h3>Frontend</h3>
+          <div class="skill-item"><div class="skill-header"><span>React</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>TypeScript</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Next.js</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
+        </div>
+        <div class="skill-card glass-card">
+          <h3>Styling</h3>
+          <div class="skill-item"><div class="skill-header"><span>Tailwind CSS</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>CSS/SASS</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Framer Motion</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
+        </div>
+        <div class="skill-card glass-card">
+          <h3>Tools</h3>
+          <div class="skill-item"><div class="skill-header"><span>Git & GitHub</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Figma</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Testing</span><span>80%</span></div><div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <section id="contact">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Let's work <span class="text-gradient">together</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Fill out the form and I'll get back to you as soon as possible.</p>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><p style="color:var(--muted);font-size:14px;">Email</p><p>hello@johndoe.dev</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><p style="color:var(--muted);font-size:14px;">Location</p><p>San Francisco, CA</p></div>
+          </div>
+        </div>
+        <form class="contact-form glass-card">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Doe" required></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" required></div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project..." required></textarea></div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <div><a href="#" class="logo text-gradient">JD</a><p style="color:var(--muted);font-size:14px;margin-top:8px;">Made with ❤️ © 2024</p></div>
+      <div class="social-links">
+        <a href="#" class="social-link">GH</a>
+        <a href="#" class="social-link">LI</a>
+        <a href="#" class="social-link">TW</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
